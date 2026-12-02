@@ -110,7 +110,8 @@ async def main():
                             failed += 1
                             continue
                         
-                        element = page.get_by_role("link", name="满18岁，请点此进入")
+          #              element = page.get_by_role("link", name="满18岁，请点此进入")
+                        element = page.locator("text=/确认访问|Continue/i")
                         count = await element.count()
                         if count > 0:
                             await element.click()
@@ -126,6 +127,12 @@ async def main():
                         if not attachments:
                             attachments = await page.evaluate(r'''() => {
                                 const imgs = document.querySelectorAll('img[src*="tu.djhdhs.us"]');
+                                return Array.from(imgs).map(img => img.src);
+                            }''')
+
+                        if not attachments:
+                            attachments = await page.evaluate(r'''() => {
+                                const imgs = document.querySelectorAll('img[src*="tu.zq1by.com"]');
                                 return Array.from(imgs).map(img => img.src);
                             }''')
 
