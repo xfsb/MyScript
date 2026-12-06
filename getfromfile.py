@@ -132,7 +132,7 @@ async def main():
 
                         if not attachments:
                             attachments = await page.evaluate(r'''() => {
-                                const imgs = document.querySelectorAll('img[src*="tu.zq1by.com"]');
+                                const imgs = document.querySelectorAll('img[src*="tu.zq1by.com"]', 'img[src*="tu.jhdnsd1.courses"]');
                                 return Array.from(imgs).map(img => img.src);
                             }''')
 
